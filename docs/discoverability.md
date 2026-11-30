@@ -110,3 +110,125 @@ and they all link to each other through the nav and the new intro links.
 Once Stay Safe, Glossary, and Resources are published, I'll add a
 `sitemap.xml` in the project folder and submit it through Search Console,
 since there's no root `robots.txt` to list it in.
+
+## 5. Social metadata
+ 
+**Shareable page: Home.** It's the link I'd actually send someone, and
+it points to everything else. The Open Graph tags are on lines 12–26 of
+`index.html`.
+ 
+| Tag | Value |
+|---|---|
+| `og:title` | Homelab 101 \| A Beginner's Guide to Home Servers |
+| `og:description` | Same as the meta description |
+| `og:url` | `https://vincentrosa1.github.io/homelab-101/` (same as the canonical) |
+| `og:type` | website |
+| `og:site_name` | Homelab 101 |
+| `og:image` | `https://vincentrosa1.github.io/homelab-101/images/og-home-1200x630.jpg` |
+| `og:image:width` / `height` | 1200 / 630 |
+| `og:image:alt` | A Raspberry Pi 4 in a black case on a hard drive dock with a 4 TB drive. |
+ 
+**The image.**
+- It's a 1200 x 630 JPG cropped from my own Pi photo, so there's no
+    license question. It's a JPG because WebP previews don't show up on
+    every platform.
+- My first export was squashed to fit instead of cropped, and the round
+    stickers came out as ovals. I redid it with Photoshop's crop tool set
+    to 1200 x 630, so the shape is right.
+- It's exported with no metadata. I checked it, and there's no GPS or
+    location data in the file.
+- The image isn't on Home itself. It's the same photo as the NAS tier on
+    Pick Your Hardware, and it represents what the guide helps you build.
+**What I decided not to add.**
+- `twitter:card`. X falls back to the Open Graph tags without it. It
+    just shows a smaller card.
+- A shorter description. opengraph.xyz warned that 138 characters is
+    over the ~125 some previews show. I kept it matching the meta
+    description, because the worst case is that the last couple of words
+    get cut off.
+
+## 6. Structured data
+ 
+Home has one JSON-LD `WebSite` block (lines 29–43 of `index.html`).
+Every value matches something you can see on the page:
+ 
+| Property | Value | Where it shows on Home |
+|---|---|---|
+| `name` | Homelab 101 | The site name in the header |
+| `url` | `https://vincentrosa1.github.io/homelab-101/` | Same as the canonical |
+| `description` | Same as the meta description | The intro paragraphs |
+| `inLanguage` | en | `<html lang="en">` |
+| `author` | Person: Vincent Rosa | "Built by Vincent Rosa" in the footer |
+ 
+**What I left out on purpose:**
+- `SearchAction`, because the site has no search box.
+- `alternateName`, because the site doesn't go by any other name.
+- Markup on Pick Your Hardware and Your First Project. Those pages are a
+    comparison and a set of guides, not the site itself, so `WebSite`
+    doesn't fit them. I'd rather have no markup than markup that
+    describes something that isn't there.
+**What it won't do.** Google uses `WebSite` markup mostly to pick the
+site name it shows in results, but its
+[site name docs](https://developers.google.com/search/docs/appearance/site-names)
+say that only works for a home page at the root of a domain or
+subdomain, not a subdirectory. My site is at `github.io/homelab-101/`,
+so this markup won't set my site name. It's still valid, and it
+describes the page accurately.
+ 
+## 7. Image discoverability
+ 
+Every filename says what's in the picture, plus the crop or width
+where it matters. Every `<img>` has `width` and `height`, and the alt
+text comes from Module 4.
+ 
+| Image | File(s) and dimensions | Alt decision | Surrounding text | Why it's on the page |
+|---|---|---|---|---|
+| Network diagram (Home) | Inline SVG, `viewBox` 400 x 420 | `role="img"` with the `<title>` "How a basic home network connects". It's short on purpose, because the caption describes it in full. The labels are real text, so they can be read and searched. | The figure caption explains the Ethernet and Wi-Fi lines and the private network. It sits next to the h1 "Run your first home server". | Shows where a home server fits on a network, which is the first thing Home explains |
+| ThinkPad laptop (Hardware) | `thinkpad-t420-480.webp` (480 x 360), `-800.webp` (800 x 600), `-1200.webp` (1200 x 900) | Informative: "An older Lenovo ThinkPad T420 laptop, open and running Ubuntu Linux." The credit goes in the caption, not the alt. | Caption "Old laptop tier. Photo by Sven, CC BY 2.0, via Wikimedia Commons." It's under the h2 "What they look like". | Shows the Old laptop row of the comparison table |
+| Raspberry Pi NAS (Hardware) | `pi-nas-wide-800.webp` (800 x 600), `-1200.webp` (1200 x 900), `pi-nas-tall-480.webp` (480 x 600), `-800.webp` (800 x 1000) | Informative: "A Raspberry Pi 4 in a black case sitting on a hard drive dock that holds a 4 TB Western Digital drive." Both crops use the same alt, since they show the same thing. | Caption "NAS tier: my Raspberry Pi 4 with a 4 TB drive in a USB dock. Photo by Vincent Rosa." | Shows the NAS row of the table |
+| Router screenshot (Projects) | `router-port-forward-988.webp` (988 x 491) | Functional, because it's inside a link: it describes the NAT/Gaming page and the one rule, and ends with "Opens the full-size screenshot." | It's under the h3 "Forward one port", after the paragraph that says where the setting is. Caption: "My AT&T gateway's NAT/Gaming page." | Shows where the one setting in that step lives |
+| Share image (not on a page) | `og-home-1200x630.jpg` (1200 x 630) | `og:image:alt`: "A Raspberry Pi 4 in a black case on a hard drive dock with a 4 TB drive." | Only appears in link previews, next to the Home title and description | Gives the shared Home link a real photo of a homelab |
+ 
+## 8. Validation evidence
+ 
+Every check ran on the live site after the last fixes were pushed.
+Screenshots are in `evidence/`.
+ 
+| Check | Tool | Result | Evidence |
+|---|---|---|---|
+| Source inspection | View source (Ctrl+U) | Home: description on lines 8–9, canonical 10–11, Open Graph 12–26, JSON-LD 29–43. Hardware and Projects: canonical on 10–11. Preview: `noindex` on line 10. | `seo-source-home.png` |
+| HTML | W3C Nu HTML Checker, by URL | 0 errors on all four pages. The only messages are the known `role="list"` warnings (Home 3, Hardware 2, Projects 2, Preview 5). I keep those on purpose, as explained in the README Known gaps. | `seo-nu-home.png` |
+| Structured data | Schema Markup Validator (validator.schema.org), by URL | One `WebSite` item, 0 errors, 0 warnings. Every property was read correctly, including the author. | `seo-schema-home.png` |
+| Social preview | opengraph.xyz | The card shows the Pi image and the title. 0 errors, 10 passed, and 3 warnings: conversion text, description length, and no `twitter:card`. Those are decisions, explained in sections 5 and 9. | `seo-og-preview.png` |
+| SEO basics | Lighthouse SEO (Chrome DevTools) | **100** on Home, Pick Your Hardware, and Your First Project. They pass a valid `rel=canonical`, descriptive link text, crawlable links, a meta description, and not blocked from indexing, plus image `alt` on the two pages that have images. | `seo-lighthouse-home.png`, `seo-lighthouse-hardware.png`, `seo-lighthouse-projects.png` |
+| `noindex` | Lighthouse SEO on `preview.html` | **63**, with "Page is blocked from indexing" flagged. That's the expected result, because it proves the `noindex` works. | `seo-lighthouse-preview.png` |
+ 
+**Still to check after the rest of the site is published:** the
+sitemap once it exists, a rerun of all of this on Stay Safe, Glossary,
+and Resources, and the 404s from the nav links going away.
+ 
+## 9. Ranking-claim limits
+ 
+These are claims I'm not making, because my evidence doesn't support
+them.
+ 
+1. **"Lighthouse scores 100, so the pages will rank well."** Lighthouse
+    itself says on the report that there are many factors it doesn't
+    score that can affect ranking. A 100 means the basics are in place:
+    a title, a description, a canonical, crawlable links, and alt text.
+    It doesn't say anything about where the pages show up.
+2. **"The structured data will get me a rich result, or make Google show
+    'Homelab 101' as the site name."** The validator only proves the
+    markup is valid. `WebSite` isn't a rich result type, and Google's
+    site name feature
+    [doesn't support subdirectory home pages](https://developers.google.com/search/docs/appearance/site-names)
+    like mine.
+3. **"Adding a headline or call to action to the share image will get
+    more clicks."** opengraph.xyz suggested this. I don't have any data
+    on how people click my links, and changing the image to chase clicks
+    would make it less honest about what's on the page.
+What I can say is that every page now describes itself accurately: the
+titles, descriptions, headings, link text, and alt text match what's
+actually there. That makes the site easier to understand for people,
+screen readers, and crawlers. What search engines do with that is up to
+them.
