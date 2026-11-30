@@ -1,4 +1,8 @@
 # Discoverability and structured content
+Module 6 notes. This builds on the Module 5 accessibility 
+work. The same headings, link text, and alt text that helps 
+screen reader users also help search engines and link previews 
+understand the pages. 
 
 ## 1. Metadata inventory
 
