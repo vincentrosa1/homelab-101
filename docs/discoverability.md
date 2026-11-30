@@ -91,13 +91,16 @@ points to its own full URL.
     the canonical tells search engines which one to keep.
 - Every canonical is an absolute URL.
 - `preview.html` doesn't get one, since it's `noindex`.
-**Robots meta (now).** `preview.html` gets
+
+**Robots meta (now).** 
+`preview.html` gets
 `<meta name="robots" content="noindex">`. It repeats content from the real
 pages with sample values. It isn't in the nav, but the README links to it,
 so a crawler could still find it. The real pages don't need a robots tag,
 because indexing is the default.
  
-**robots.txt (not at all).** Google's docs say a robots.txt file
+**robots.txt (not at all).** 
+Google's docs say a robots.txt file
 [has to be at the root of the host](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)
 and can't go in a subdirectory. My site lives at `vincentrosa1.github.io/homelab-101/`,
 so the root would be `vincentrosa1.github.io/robots.txt`, which this repo
@@ -143,6 +146,7 @@ it points to everything else. The Open Graph tags are on lines 12–26 of
     location data in the file.
 - The image isn't on Home itself. It's the same photo as the NAS tier on
     Pick Your Hardware, and it represents what the guide helps you build.
+
 **What I decided not to add.**
 - `twitter:card`. X falls back to the Open Graph tags without it. It
     just shows a smaller card.
@@ -171,7 +175,8 @@ Every value matches something you can see on the page:
     comparison and a set of guides, not the site itself, so `WebSite`
     doesn't fit them. I'd rather have no markup than markup that
     describes something that isn't there.
-**What it won't do.** Google uses `WebSite` markup mostly to pick the
+**What it won't do.** 
+Google uses `WebSite` markup mostly to pick the
 site name it shows in results, but its
 [site name docs](https://developers.google.com/search/docs/appearance/site-names)
 say that only works for a home page at the root of a domain or
