@@ -241,3 +241,6 @@ titles, descriptions, headings, link text, and alt text match what's
 actually there. That makes the site easier to understand for people,
 screen readers, and crawlers. What search engines do with that is up to
 them.
+
+## AI Disclosure
+No AI used
