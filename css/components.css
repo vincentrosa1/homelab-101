@@ -109,6 +109,7 @@ in a 3 column grid. From 40rem they take natural width */
 
 .card__title {
     font-size: var(--step-1);
+    font-weight: var(--weight-bold);
 }
 
 .card__link {
