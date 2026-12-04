@@ -3,44 +3,49 @@ Module 6 notes. This builds on the Module 5 accessibility
 work. The same headings, link text, and alt text that helps 
 screen reader users also help search engines and link previews 
 understand the pages. 
-
+ 
 ## 1. Metadata inventory
-
-
+ 
+ 
 | Page | Purpose | Title | Canonical | Primary heading (h1) | User task |
 |---|---|---|---|---|---|
 | Home (`index.html`) | Explains what a homelab is and points to where to start | Homelab 101 \| A Beginner's Guide to Home Servers | `https://vincentrosa1.github.io/homelab-101/` | Run your first home server | Understand what a homelab is and pick where to start |
 | Pick Your Hardware (`hardware.html`) | Compares the three starter hardware options | Pick Your Hardware \| Homelab 101 | `https://vincentrosa1.github.io/homelab-101/hardware.html` | Pick Your Hardware | Compare an old laptop, a mini PC, and a NAS, then choose one |
 | Your First Project (`projects.html`) | Step-by-step guides for two first projects | Your First Project \| Homelab 101 | `https://vincentrosa1.github.io/homelab-101/projects.html` | Your First Project | Set up a Jellyfin media server or a game server |
+| Stay Safe (`safety.html`) | Habits that keep a homelab safe before anything goes online | Stay Safe \| Homelab 101 | `https://vincentrosa1.github.io/homelab-101/safety.html` | Stay Safe | Lock down the server and router before opening a port |
+| Glossary (`glossary.html`) | Plain definitions of the terms the guide uses | Glossary \| Homelab 101 | `https://vincentrosa1.github.io/homelab-101/glossary.html` | Glossary | Look up a term |
+| Resources (`resources.html`) | Next steps, official docs, price sources, and credits | Resources and Credits \| Homelab 101 | `https://vincentrosa1.github.io/homelab-101/resources.html` | Resources and Credits | Find trusted next steps and see where everything came from |
 | Pattern Library (`preview.html`) | Shows every component in one place, for testing | Pattern Library \| Homelab 101 | None, it's `noindex` (see section 4) | Pattern Library | Not for visitors. It's for me and my instructor. |
-
+ 
 The meta descriptions are in section 2.
  
-**Not built yet:** Stay Safe (`safety.html`), Glossary (`glossary.html`), and
-Resources (`resources.html`). They get added to this table when they have
-real content.
-
+Stay Safe, Glossary, and Resources were added for the release, with the
+same title pattern, a description, and a self-referencing canonical.
+ 
 ## 2. Titles and descriptions
  
 **Titles.** The pattern is page name first, then the site name, so a tab or
 a search result says what the page is before who it's from. Home leads with
-the site name because it is the site. All four titles are unique and under
+the site name because it is the site. All seven titles are unique and under
 60 characters. They didn't need to change.
  
 **Descriptions.** The old descriptions were accurate but short, and they left
 out details that are right there on the page. Each new one only uses things a
 visitor can see on that page.
-
+ 
 | Page | Before | After | Where it comes from on the page |
 |---|---|---|---|
 | Home | Learn what a homelab is, pick starter hardware, and set up your first home server project. (90) | Learn what a homelab is, see how a home server fits on your network, and pick your hardware and first project. No Linux experience needed. (138) | The intro paragraphs, the network diagram, the "Where to start" cards, and "You don't need Linux or networking experience to follow along." |
 | Pick Your Hardware | Compare an old laptop, a mini PC, and a NAS for your first homelab by price, power use, and noise. (98) | Compare an old laptop, a mini PC, and a NAS for your first homelab by price, power use, and noise, with US prices checked November 2026. (136) | The table columns and the caption "Starter hardware (US prices, checked November 2026)" |
 | Your First Project | Set up a Jellyfin media server or host a game server for friends, step by step. (79) | Set up a Jellyfin media server in about an hour, or host a game server for friends by forwarding one router port, step by step. (127) | "Difficulty: Easy - Time: about 1 hour", the "Forward one port" step, and the numbered steps |
+| Stay Safe | New page | Keep your homelab safe with strong passwords, updates, a firewall, one forwarded port, a private router admin page, and backups. (128) | The seven section headings |
+| Glossary | New page | Plain-English definitions of the homelab terms used in this guide, like NAS, container, VM, port forwarding, and reserved IP address. (133) | The intro and the term list |
+| Resources | New page | Official docs for every tool in this guide, the sources behind the hardware prices, and credits for the photos and video. (121) | The section headings |
 | Pattern Library | Every pattern in the Homelab 101 CSS system in one place. | No change | It's `noindex`, so it won't show in search anyway |
  
 The numbers in parentheses are character counts. Every description stays
 under about 140 characters so it won't get cut off in results.
-
+ 
 ## 3. Semantic headings and crawlable links
  
 **Headings.** Each page has one `h1` that matches its title, and no
@@ -57,7 +62,7 @@ Elements List (`evidence/a11y-sr-headings-projects.png`).
 follow all of them. None of them need JavaScript or `onclick`. The link
 text says where each one goes. There's no "click here" or "read more"
 anywhere.
-
+ 
 | Page | Links that support the user task |
 |---|---|
 | Home | "Pick your hardware" button and "See starter hardware" card to `hardware.html`. "Pick a first project" card to `projects.html`. |
@@ -70,19 +75,21 @@ skipped ahead back to Hardware. Both now have a link in the intro
 paragraph, so the three pages link to each other in the order you'd
 actually use them, not just through the nav.
  
-**Known gap:** the Stay Safe, Glossary, and Resources links still go to
-pages that don't exist yet (A11Y-07 in `docs/accessibility-testing.md`).
-A crawler that follows them gets a 404. They get fixed when those pages
-are built.
-
+**Fixed for the release:** the Stay Safe, Glossary, and Resources links used
+to go to pages that didn't exist yet (A11Y-07). Those pages are built now, and
+the release Link Checker run found 0 broken links (`docs/release.md`). The new
+pages also link back into the guide: Stay Safe links to the project steps, the
+Glossary links each term to where it comes up, and the Hardware table links
+Mini PC and NAS to their Glossary entries.
+ 
 ## 4. Canonical, robots, and sitemap
  
 | Item | Applies | Decision |
 |---|---|---|
-| Canonical | **Now** | A self-referencing canonical on Home, Pick Your Hardware, and Your First Project |
+| Canonical | **Now** | A self-referencing canonical on all six pages |
 | Robots meta | **Now** | `noindex` on `preview.html` only |
 | `robots.txt` | **Not at all** | Not possible on a project site (reasons below) |
-| Sitemap | **After publication** of the remaining pages | Not needed yet |
+| Sitemap | **Now** (added for the release) | `sitemap.xml` lists the six pages |
  
 **Canonical (now).** The site is already published, so each real page
 points to its own full URL.
@@ -91,7 +98,7 @@ points to its own full URL.
     the canonical tells search engines which one to keep.
 - Every canonical is an absolute URL.
 - `preview.html` doesn't get one, since it's `noindex`.
-
+ 
 **Robots meta (now).** 
 `preview.html` gets
 `<meta name="robots" content="noindex">`. It repeats content from the real
@@ -109,15 +116,14 @@ The same page says that if you can't reach the site root, you should use
 meta tags instead, which is exactly what the `noindex` on the pattern library
 does.
  
-**Sitemap (after publication).** Google's
+**Sitemap (now).** Google's
 [sitemap docs](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
-say you might not need one if the site is small (about 500 pages or fewer)
-and its pages are linked to each other. Homelab 101 has three real pages,
-and they all link to each other through the nav and the new intro links.
-Once Stay Safe, Glossary, and Resources are published, I'll add a
-`sitemap.xml` in the project folder and submit it through Search Console,
-since there's no root `robots.txt` to list it in.
-
+say a small site whose pages link to each other might not need one, so I
+waited until all six pages were published. `sitemap.xml` in the project
+folder now lists them. It leaves out `preview.html`, since that page is
+`noindex`. There's no root `robots.txt` to list the sitemap in, so the way
+to hand it to Google is Search Console.
+ 
 ## 5. Social metadata
  
 **Shareable page: Home.** It's the link I'd actually send someone, and
@@ -146,7 +152,7 @@ it points to everything else. The Open Graph tags are on lines 12–26 of
     location data in the file.
 - The image isn't on Home itself. It's the same photo as the NAS tier on
     Pick Your Hardware, and it represents what the guide helps you build.
-
+ 
 **What I decided not to add.**
 - `twitter:card`. X falls back to the Open Graph tags without it. It
     just shows a smaller card.
@@ -154,7 +160,7 @@ it points to everything else. The Open Graph tags are on lines 12–26 of
     over the ~125 some previews show. I kept it matching the meta
     description, because the worst case is that the last couple of words
     get cut off.
-
+ 
 ## 6. Structured data
  
 Home has one JSON-LD `WebSite` block (lines 29–43 of `index.html`).
@@ -212,9 +218,9 @@ Screenshots are in `evidence/`.
 | SEO basics | Lighthouse SEO (Chrome DevTools) | **100** on Home, Pick Your Hardware, and Your First Project. They pass a valid `rel=canonical`, descriptive link text, crawlable links, a meta description, and not blocked from indexing, plus image `alt` on the two pages that have images. | `seo-lighthouse-home.png`, `seo-lighthouse-hardware.png`, `seo-lighthouse-projects.png` |
 | `noindex` | Lighthouse SEO on `preview.html` | **63**, with "Page is blocked from indexing" flagged. That's the expected result, because it proves the `noindex` works. | `seo-lighthouse-preview.png` |
  
-**Still to check after the rest of the site is published:** the
-sitemap once it exists, a rerun of all of this on Stay Safe, Glossary,
-and Resources, and the 404s from the nav links going away.
+**Rechecked after the rest of the site was published** (`docs/release.md`):
+0 HTML errors on all 7 pages, 0 broken links site-wide, Lighthouse SEO 100
+on Stay Safe, Glossary, and Resources, and `sitemap.xml` lists the six URLs.
  
 ## 9. Ranking-claim limits
  
@@ -241,6 +247,6 @@ titles, descriptions, headings, link text, and alt text match what's
 actually there. That makes the site easier to understand for people,
 screen readers, and crawlers. What search engines do with that is up to
 them.
-
+ 
 ## AI Disclosure
 No AI used

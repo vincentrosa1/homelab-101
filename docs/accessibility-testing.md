@@ -18,7 +18,8 @@ WCAG 2.2 AA, fixed what I found, and retested. Screenshots are in
 **Not in scope:**
 - `preview.html` is the pattern library. It isn't in the nav, so it only
     got the automated check.
-- Stay Safe, Glossary, and Resources aren't built yet.
+- Stay Safe, Glossary, and Resources weren't built yet in Module 5. They got
+    the same checks for the release (see `docs/release.md`).
 ## 2. Semantic structure
  
 - Each page has `lang="en"`, its own `<title>`, and one `h1`.
@@ -31,7 +32,7 @@ WCAG 2.2 AA, fixed what I found, and retested. Screenshots are in
 - The current page in the nav has `aria-current="page"`, and NVDA reads
     it as "current page".
 - The skip link goes to `#main`.
-
+ 
 Evidence: `a11y-sr-landmarks-home.png`, `a11y-sr-headings-projects.png`.
 Findings: A11Y-04, A11Y-06.
  
@@ -57,7 +58,7 @@ I tabbed through every page with the mouse put away.
 - **YouTube player:** no keyboard trap. Focus goes in and comes back
     out both ways.
 - **Firefox:** the same pass gave the same results.
-
+ 
 Evidence: `a11y-kbd-skip-link.png`, `a11y-kbd-focus-table.png`,
 `a11y-kbd-sidebar-focus.png`, `a11y-kbd-target.png`.
  
@@ -111,7 +112,7 @@ tab.
 - The button keeps its border.
 - The focus ring, the current-page underline, and the `:target`
     outline fallback all show.
-
+ 
 Evidence: `a11y-forced-colors-home.png`, `a11y-forced-colors-target.png`.
 Finding: A11Y-05.
  
@@ -125,7 +126,7 @@ the label, error, and keyboard checks.
 - `scope="col"` on the column headers and `scope="row"` on the
     hardware names
 - a focusable scroll area with `role="region"`, named by the caption
-
+ 
 NVDA reads it as "table with 4 rows and 5 columns", and it reads the
 column header before each cell.
  
@@ -190,7 +191,7 @@ screenshot what it said. I sampled:
 - link names
 - the code blocks
 - the video title
-
+ 
 **Limits:**
 - **One screen reader and one browser.** I didn't test JAWS, VoiceOver
     on Mac or iPhone, or TalkBack on Android.
@@ -215,7 +216,7 @@ screenshot what it said. I sampled:
 | A11Y-04 | Table region nested inside another region | Low | Fixed |
 | A11Y-05 | Code blocks lose their edge in forced colors | Low | Fixed |
 | A11Y-06 | Broken `aria-labelledby` on Home | Medium | Fixed |
-| A11Y-07 | Links to pages that aren't built yet | Low | Deferred |
+| A11Y-07 | Links to pages that aren't built yet | Low | Fixed |
  
 ### A11Y-01: Table row names and caption scroll out of view
 - **Evidence:** at 320px, scrolling the table sideways moves "Old laptop",
@@ -296,13 +297,17 @@ screenshot what it said. I sampled:
 - **Impact:** a dead end for everyone, and keyboard and screen reader
     users lose their place.
 - **Priority:** Low for now. The pages are planned.
-- **Fix:** deferred. It's listed in the README Known gaps, and the pages
-    get built in a later module.
-- **Retest:** not yet.
+- **Fix:** deferred in Module 5, then fixed for the release by building
+    Stay Safe, Glossary, and Resources.
+- **Retest:** pass. The W3C Link Checker found 0 broken links across the
+    whole site. `link-checker-release.-retest.pdf`
 ## 10. Conformance summary
  
-**What conforms.** As far as I tested, Home, Pick Your Hardware, and
-Your First Project meet WCAG 2.2 AA:
+**What conforms.** As far as I tested, all six pages meet WCAG 2.2 AA.
+Home, Pick Your Hardware, and Your First Project got the full Module 5
+testing. Stay Safe, Glossary, and Resources got the release spot checks
+(axe, keyboard, NVDA, reflow, and Lighthouse), and they're built from the
+same tested components and tokens. That covers:
 - keyboard access and visible focus
 - headings, landmarks, and the current-page link
 - reflow at 320px and 400% zoom
@@ -310,22 +315,23 @@ Your First Project meet WCAG 2.2 AA:
 - forced colors
 - reduced motion
 - text alternatives for the diagram, photos, screenshot, and video
-
-**What was fixed.** A11Y-01 through A11Y-06, all retested.
+ 
+**What was fixed.** A11Y-01 through A11Y-07, all retested.
  
 **What's limited.**
-- A11Y-07 is deferred until the other pages exist.
 - NVDA reads the table caption three times. It's expected behavior, but
     it's still repetitive.
 - The YouTube player's controls are third-party, and I didn't test
     inside them.
 - Screen reader testing was NVDA with Chrome only.
-
-**What to recheck.**
-- The pinned table (A11Y-01) in Firefox.
-- The table hint (A11Y-02) with NVDA, by tabbing to the table.
-- A full pass on Stay Safe, Glossary, and Resources once they're built.
-- axe again after each module.
-
+ 
+**Rechecked for the release** (details in `docs/release.md`):
+- The pinned table (A11Y-01) in Firefox at 320px: pass.
+- The table hint (A11Y-02) with NVDA, by tabbing to the table: pass.
+- Stay Safe, Glossary, and Resources: keyboard and NVDA pass, and
+    Lighthouse Accessibility is 100 on each.
+- axe on all 7 pages at 1280px and 320px: 0 violations.
+ 
 **AI Disclosure**
 - No AI Used
+ 
