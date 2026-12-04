@@ -1,8 +1,8 @@
 # Homelab 101
 
-A beginner's guide to building a homelab. The site has three real pages so far:
-Home, Pick Your Hardware, and Your First Project. `preview.html` is the pattern
-library that shows every component in one place.
+A beginner's guide to building a homelab. The site has six pages: Home, Pick Your
+Hardware, Your First Project, Stay Safe, Glossary, and Resources. `preview.html`
+is the pattern library that shows every component in one place.
 
 **Live site:** - https://vincentrosa1.github.io/homelab-101/ 
 
@@ -11,7 +11,11 @@ library that shows every component in one place.
 index.html - Home
 hardware.html - Pick Your Hardware
 projects.html - Your First Project
+safety.html - Stay Safe
+glossary.html - Glossary
+resources.html - Resources and Credits
 preview.html - pattern library (not in the nav)
+sitemap.xml - the six published pages
 css/
 main.css - layer order and imports (the only linked file)
 reset.css - browser default fixes
@@ -28,6 +32,10 @@ refactoring-notes.md
 media-and-type.md - asset inventory, alt text, and Module 4 testing
 accessibility-testing.md - Testing, remediation log, and conformance
 discoverability.md - metadata, crawl decisions, and validation
+planning.md - Module 1 plan, acceptance criteria results, and design-to-code comparison
+planning/ - the original planning package and wireframes
+release.md - final release checks and known limitations
+technical-defense.md - what I built, why, what I tested and fixed, and what's limited
 evidence/ - screenshots from testing
 images/ - WebP photos and screenshot, and social preview image
 
@@ -244,7 +252,7 @@ The test scope, remediation log, and conformance summary are in
 Built on the Module 5 work, so the same headings, link text, and alt text that help screen reader users also help search engines and link previews.
 
 - **Descriptions** on each page now name what's actually on it. 
-- **Canonicals** on the three real pages. Home points to the folder
+- **Canonicals** on all six pages. Home points to the folder
     URL, not `index.html`.
 - **The pattern library is `noindex`**, since it repeats the real
     pages with sample values. 
@@ -257,9 +265,25 @@ Built on the Module 5 work, so the same headings, link text, and alt text that h
 The decisions, validation, and the ranking claims I won't make are in 
 `docs/discoverability.md`. 
 
+## Release (final)
+
+All six pages are built and published. The final checks ran on the live site:
+
+- **0 HTML errors** on all 7 pages (W3C Nu checker)
+- **0 broken links** site-wide (W3C Link Checker). Four redirected links on
+    Resources were updated during the release.
+- **0 axe violations** on every page at 1280px and 320px
+- **Lighthouse 100** for Performance and SEO on every page tested, in Incognito
+- **Responsive** at 320, 768, and 1280px and at 200% zoom, plus Safari on iPhone
+- **Rechecks:** the pinned table in Firefox (A11Y-01) and the table hint with
+    NVDA (A11Y-02) both pass
+
+Details are in `docs/release.md`. The plan behind the site is in
+`docs/planning.md`, and the short explanation of what I built, tested, fixed,
+and left limited is in `docs/technical-defense.md`.
+
 ## Known gaps
 
-- Stay Safe, Glossary, and Resources aren't built yet, so their nav links don't go anywhere.
 - The W3C validator warns that `role="list"` is unnecessary on `ul`. It's kept on purpose. 
     VoiceOver drops list semantics when `list-style: none` is set.
 - The W3C CSS validator flags `container` and `@container` , `container-type`, and `cqi`
@@ -269,10 +293,12 @@ The decisions, validation, and the ranking claims I won't make are in
     That's normal for this table pattern.
 - No `robots.txt`. It only works at the root of the host, and this site is in a 
     subfolder of `vincentrosa1.github.io`, so the pattern library uses `noindex` instead.
-- No `sitemap.xml` yet. Three pages that link to each other don't need one. It will get 
-    added once the rest of the pages are built and published. 
 - The `WebSite` markup won't set the site name in Google, because Google only 
     supports that for the home pages at the root of a domain or subdomain.
+- The CSS loads through an `@import` chain, which Lighthouse lists as render-blocking.
+    Every page still scores 100. Fixing it would need a build step to bundle the CSS.
+- Screen reader testing was NVDA with Chrome only. VoiceOver on Mac, JAWS, and
+    TalkBack weren't tested.
 
 ## AI Disclosure
 - No AI was used
