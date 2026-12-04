@@ -44,7 +44,7 @@ So almost every selector is a single class (0,1,0), and nothing needs IDs, long 
 or `!important` to win. 
 
 - **reset / base** set defaults that everything else builds on.
-- **layout** places things; **compnents** styles them.
+- **layout** places things; **components** styles them.
 - **states** comes after components, so `.button:hover` only
     swaps a variable and never fights the component rule.
 - **utilities** come after components, so `.u-visually-hidden`
