@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1">
+        <title>Stay Safe | Homelab 101</title>
+        <meta name="description"
+            content="Keep your homelab safe with strong passwords, updates, a firewall, one forwarded port, a private router admin page, and backups.">
+            <link rel="canonical"
+                href="https://vincentrosa1.github.io/homelab-101/safety.html">
+            <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+
+        <header class="site-header">
+            <div class="site-header__inner l-container">
+                <a class="site-header__name" href="index.html">Homelab 101</a>
+                <nav class="nav" aria-label="Primary">
+                    <ul class="nav__list" role="list">
+                        <li><a class="nav__link" href="index.html">Home</a></li>
+                        <li><a class="nav__link" href="hardware.html">Pick Your Hardware</a></li>
+                        <li><a class="nav__link" href="projects.html">Your First Project</a></li>
+                        <li><a class="nav__link" href="safety.html" aria-current="page">Stay Safe</a></li>
+                        <li><a class="nav__link" href="glossary.html">Glossary</a></li>
+                        <li><a class="nav__link" href="resources.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main" class="l-container">
+            <section class="l-section u-flow"
+            aria-labelledby="page-title">
+            <h1 id="page-title">Stay Safe</h1>
+            <p class="u-measure">
+                A homelab is a computer on your home network that's always on. A few
+                habits keep it from becoming the easiest way into everything else on
+                that network. Do these before you open any port, and keep doing them
+                after.
+            </p>
+            </section>
+
+            <div  class="l-sidebar">
+                <nav class="l-sidebar__aside card" aria-label="On this page">
+                    <h2 class="card__title">On this page</h2>
+                    <ul class="u-flow" role="list" style="--flow-space: var(--space-2xs)">
+                        <li><a href="#safe-passwords">Change default passwords</a></li>
+                        <li><a href="#safe-updates">Keep the server updated</a></li>
+                        <li><a href="#safe-firewall">Turn on the firewall</a></li>
+                        <li><a href="#safe-ports">Forward only one port</a></li>
+                        <li><a href="#safe-router">Keep the router private</a></li>
+                        <li><a href="#safe-check">Check from outside</a></li>
+                        <li><a href="#safe-backups">Keep a backup</a></li>                        
+                    </ul>
+                </nav>
+
+                <div class="u-flow u-measure" style="--flow-space: var(--space-xl)">
+                    <section class="u-flow">
+                        <h2 id="safe-passwords">Change every default password</h2>
+                        <p>
+                            Your router and your server both come with an admin login. 
+                            Change the router's default password first, use a different
+                            one for the server, and keep both in a password manager. 
+                        </p>
+                    </section>
+
+                    <section class="u-flow">
+                        <h2 id="safe-updates">Keep the server updated</h2>
+                        <p>
+                            Updates fix security holes. On Ubuntu, run this about once a 
+                            week, and restart if it asks you to: 
+                        </p>
+                        <pre class="code-block" tabindex="0"
+                        role="region" aria-label="Command: Update the system"><code>sudo apt update && sudo apt upgrade -y</code></pre>
+                    </section>
+
+                    <section class="u-flow">
+                        <h2 id="safe-firewall">Turn on the firewall</h2>
+                        <p>
+                            Ubuntu's built-in firewall is called ufw. If you control the
+                            server over SSH, allow it first so you don't lock yourself out.
+                            Then allow only what you use, turn it on, and check the rules:
+                        </p>
+                        <pre class="code-block" tabindex="0"
+                        role="region" aria-label="Commands: Turn on the firewall"><code>sudo ufw allow OpenSSH
+sudo ufw allow 8096/tcp
+sudo ufw enable
+sudo ufw status</code></pre>
+                            <p>
+                                8096 is the Jellyfin port from
+                                <a href="projects.html#step-open">Open the dashboard</a>.
+                                If you run a game server, allow its port the same way. 
+                            </p>
+                    </section>
+
+               <section class="u-flow">
+                    <h2 id="safe-ports">Forward only one port</h2>
+                    <p>
+                        Jellyfin stays inside your home network, so it doesn't need
+                        any port forwarded. Only a game server does, and only the one
+                        port the game's guide lists. The steps are in
+                        <a href="projects.html#step-forward">Forward one port</a>.
+                    </p>
+                    <div class="callout callout--warning">
+                        <div class="callout__body">
+                        <p class="callout__label">Warning</p>
+                        <p>
+                            Never forward your router's admin page, Jellyfin's port,
+                            or a range of ports.
+                        </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="u-flow">
+                    <h2 id="safe-router">Keep the router's admin page private</h2>
+                    <p>
+                        In your router's settings, turn off remote management. Some
+                        routers call it remote access. The admin page should only open
+                        from inside your home.
+                    </p>
+                </section>
+
+                <section class="u-flow">
+                    <h2 id="safe-check">Check what's open from outside</h2>
+                    <p>
+                        Turn off Wi-Fi on your phone, or ask a friend on another
+                        network, and try your Jellyfin address with your public IP
+                        address instead of the server's. It shouldn't load. If it
+                        does, something is forwarded that shouldn't be, so close it
+                        in the router before you go any further.
+                    </p>
+                </section>
+
+                <section class="u-flow">
+                    <h2 id="safe-backups">Keep a backup</h2>
+                    <p>
+                        A server that holds your photos is also one place to lose
+                        them. Follow the 3-2-1 rule: 3 copies of your files, on 2
+                        different kinds of storage, with 1 kept somewhere else, like
+                        a cloud service.
+                    </p>
+                    <p>
+                        A NAS with two drives that copy each other isn't a backup on
+                        its own. If you delete a file, it's gone from both drives.
+                    </p>
+                    <a class="button" href="projects.html">Start your first project</a>                   
+                </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="site-footer__inner l-container l-cluster">
+                <p>Built by Vincent Rosa</p>
+                <a href="resources.html">Resources &amp; credits</a>
+            </div>
+        </footer>
+    </body>
+</html>
