@@ -44,7 +44,7 @@ So almost every selector is a single class (0,1,0), and nothing needs IDs, long 
 or `!important` to win. 
 
 - **reset / base** set defaults that everything else builds on.
-- **layout** places things; **compentnts** styles them.
+- **layout** places things; **compnents** styles them.
 - **states** comes after components, so `.button:hover` only
     swaps a variable and never fights the component rule.
 - **utilities** come after components, so `.u-visually-hidden`
@@ -76,8 +76,8 @@ or `!important` to win.
     scale, and `--measure: 70ch` for line length.
 - **Spacing.** One rem scale plus role tokens: `--gutter`, `--section-space`, 
     `--tap-target` (44px).
-- **Shape and focus.** `--borer` and `--focus-ring` are shorthand tokens, 
-    so components never repat `1px solid ...`.
+- **Shape and focus.** `--border` and `--focus-ring` are shorthand tokens, 
+    so components never repeat `1px solid ...`.
 - **Component-scoped tokens** `.button` (`--button-bg`, `--button-text`), 
     `.card` (`--card-padding`, `--card-radius`), and `.callout` (`--callout-color`)
     keep private variables. States and variants swap the variable, not the property.
@@ -168,7 +168,7 @@ The old 40rem / 64rem card grid queries were removed.
 - [X] Preference: DevTools Rendering, emulate
     `prefers-contrast: more`: darker, thicker borders
     and darker muted text
-- [X] Preferece: emulate `prefers-reduced-motion: reduce`:
+- [X] Preference: emulate `prefers-reduced-motion: reduce`:
     jump links jump instantly
 - [X] Fallback: delete the `@supports` and 
     `@container` blocks in DevTools: cards and 
@@ -227,7 +227,7 @@ I tested Home, Pick Your Hardware, and Your First Project against
 WCAG 2.2 AA with axe-core, keyboard only, NVDA, zoom and reflow,
 text spacing, forced colors, reduced motion, and a Firefox repeat.
 
-- **Found 6 issues and fixed 6.** The big one was the hardware table:
+- **Found 7 issues and fixed 6.** The big one was the hardware table:
     at 320px the row names scrolled away. They're pinned now.
 - **Code blocks** now have a name and role for screen readers, and
     a border that shows in high contrast mode.
@@ -260,9 +260,9 @@ The decisions, validation, and the ranking claims I won't make are in
 ## Known gaps
 
 - Stay Safe, Glossary, and Resources aren't built yet, so their nav links don't go anywhere.
-- The W3C validator warns that `role="list"` is uneccesary on `ul`. It's kept on purpose. 
+- The W3C validator warns that `role="list"` is unnecessary on `ul`. It's kept on purpose. 
     VoiceOver drops list semantics when `list-style: none` is set.
-- The W3C CSS validator flags `container` and `@container` , `container-type`, and `cqoi`
+- The W3C CSS validator flags `container` and `@container` , `container-type`, and `cqi`
     in the components.css (lines 140 156, 200, and 218). It doesn't support container 
     queries yet. Browsers do.
 - NVDA reads the hardware table caption three times (region name, table name, caption).
